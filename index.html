@@ -59,8 +59,15 @@ document.getElementById('vb').onclick=function(){
   var d=document.getElementById('vd'),f=document.getElementById('vf'),o=d.style.display==='block';
   d.style.display=o?'none':'block';
   this.innerHTML=o?'&#9654; Watch 60s Demo (Sound)':'&#10005; Hide Video';
-  f.innerHTML=o?'':'<iframe src="https://youtube.com/shorts/LgTcwNKi7FA?si=XaGvP3_OTslXVxxR" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+<script>
+document.getElementById('vb').onclick=function(){
+  var d=document.getElementById('vd'),f=document.getElementById('vf'),o=d.style.display==='block';
+  d.style.display=o?'none':'block';
+  this.innerHTML=o?'&#9654; Watch 60s Demo (Sound)':'&#10005; Hide Video';
+  f.innerHTML=o?'':'<iframe src="https://instagram.com" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowtransparency="true" allowfullscreen></iframe>';
 };
+</script>
+
 </script>
 </body>
 </html>
