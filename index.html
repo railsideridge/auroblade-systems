@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auroblade Systems</title>
+<title>Auroblade Systems — Custom AI &amp; n8n Automation</title>
 <style>
 :root{--bg:#04130e;--c:#081f17;--c2:#0b291f;--b:#144535;--e:#10b981;--g:#d4af37;--g2:#f3d474;--t:#f3f7f5;--m:#9eb5ac}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,sans-serif;background:radial-gradient(circle at top,#0b2b20,var(--bg) 65%);color:var(--t);line-height:1.5}
-a{color:inherit;text-decoration:none}
+a{color:inherit;text-decoration:none;cursor:pointer;position:relative;z-index:5}
 .w{max-width:1040px;margin:0 auto;padding:0 16px}
 header{border-bottom:1px solid var(--b);background:#04130e}
 .nav{display:flex;justify-content:space-between;align-items:center;height:60px;font-weight:800}
@@ -17,37 +17,33 @@ header{border-bottom:1px solid var(--b);background:#04130e}
 .tag{display:inline-block;padding:4px 11px;border-radius:99px;border:1px solid var(--g);color:var(--g2);font-size:.72rem;font-weight:700;margin-bottom:12px}
 h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;margin-bottom:12px}
 h1 span{color:var(--g2)}
-.sub{color:var(--m);max-width:560px;margin:0 auto 20px}
-.bg,.buyg{background:linear-gradient(135deg,var(--g2),var(--g));color:#04130e;font-weight:700;padding:12px 20px;border-radius:9px;display:inline-block}
-.bo,.buyo{border:1px solid var(--g);color:var(--g2);font-weight:600;padding:12px 18px;border-radius:9px;display:inline-block;background:rgba(212,175,55,.1)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:28px 0 48px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.sub{color:var(--m);max-width:560px;margin:0 auto 22px}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.bg,.buyg{background:linear-gradient(135deg,var(--g2),var(--g));color:#04130e;font-weight:700;padding:13px 22px;border-radius:9px;display:inline-block}
+.bo,.buyo{border:1px solid var(--g);color:var(--g2);font-weight:600;padding:13px 20px;border-radius:9px;display:inline-block;background:rgba(212,175,55,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:28px 0 52px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
 .pop{background:var(--c2);border:1.5px solid var(--g)}
 .tier{color:var(--e);font-size:.75rem;font-weight:700;text-transform:uppercase}
-.amt{font-size:1.9rem;font-weight:800;color:var(--g2);margin:4px 0}
+.amt{font-size:1.95rem;font-weight:800;color:var(--g2);margin:4px 0}
 ul{list-style:none;margin:10px 0 18px}
-li{font-size:.88rem;padding-left:15px;position:relative;margin-bottom:6px;color:#dce7e2}
+li{font-size:.88rem;padding-left:16px;position:relative;margin-bottom:6px;color:#dce7e2}
 li::before{content:"✓";position:absolute;left:0;color:var(--g)}
 .buyg,.buyo{display:block;width:100%;text-align:center}
 footer{border-top:1px solid var(--b);padding:22px 0;text-align:center;color:var(--m);font-size:.8rem}
 </style>
 </head>
 <body>
-<header><div class="w nav"><div><span class="mark">AS</span>AUROBLADE <span style="color:var(--g)">SYSTEMS</span></div><a href="#tiers" class="bo" style="padding:7px 12px;font-size:.82rem">Packages</a></div></header>
+<header><div class="w nav"><div><span class="mark">AS</span>AUROBLADE <span style="color:var(--g)">SYSTEMS</span></div><a href="#tiers" class="bo" style="padding:7px 14px;font-size:.82rem">Packages</a></div></header>
 <main class="w">
 <section class="hero">
   <div class="tag">AUROBLADE STUDIO &bull; WEST LINCOLN, ON</div>
   <h1>Replace Busywork With <span>Custom AI &amp; n8n Workflows</span></h1>
   <p class="sub">Production-ready automations linking your inbox, CRM, quoting, and billing—built in 48 hours to 5 days.</p>
-  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+  <div class="btns">
     <a href="#tiers" class="bg">Select Build Tier</a>
-    
+    <a href="https://instagram.com" class="bo">&#9654; Watch 60s Demo (Sound)</a>
   </div>
-  
-    <a href="https://instagram.com" target="_blank" rel="noopener" class="bo">&#9654; Watch 60s Demo (Sound)</a>
-  </div>
-</section>
-
 </section>
 <section id="tiers" class="grid">
   <article class="card"><div><div class="tier">Tier 01 &bull; 48-Hr Turnaround</div><h3>Quick-Win Automation</h3><div class="amt">CA$497 <small style="font-size:.8rem;color:var(--m)">one-time</small></div><ul><li>1 custom AI &amp; n8n workflow</li><li>Gmail, Sheets, CRM &amp; SMS sync</li><li>Testing, Loom guide &amp; 14d support</li></ul></div><a href="https://stripe.com" class="buyo">Book Quick-Win &mdash; CA$497</a></article>
@@ -56,19 +52,5 @@ footer{border-top:1px solid var(--b);padding:22px 0;text-align:center;color:var(
 </section>
 </main>
 <footer><div class="w"><strong style="color:var(--g2)">Auroblade Systems</strong> &bull; Auroblade Studio &bull; West Lincoln, ON</div></footer>
-<script>
-<script>
-document.getElementById('vb').onclick=function(){
-  var d=document.getElementById('vd'),f=document.getElementById('vf'),o=d.style.display==='block';
-  d.style.display=o?'none':'block';
-  this.innerHTML=o?'&#9654; Watch 60s Demo (Sound)':'&#10005; Hide Video';
-  f.innerHTML=o?'':'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at top,#0d3d2c,#04130e)"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f3d474,#d4af37);color:#04130e;display:grid;place-items:center;font-size:1.6rem;font-weight:900;margin-bottom:16px">&#9654;</div><h3 style="color:#f3d474;margin-bottom:8px;font-size:1.15rem">60-Second Auroblade Systems Breakdown</h3><p style="color:#9eb5ac;font-size:.88rem;margin-bottom:20px">See how we connect your inbox, CRM, quoting &amp; billing in 48 hours to 5 days.</p><a href="https://instagram.com" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#f3d474,#d4af37);color:#04130e;font-weight:800;padding:13px 22px;border-radius:10px;display:inline-block">Play Video With Sound &rarr;</a></div>';
-};
-</script>
-
-  d.style.display=o?'none':'block';
-  this.innerHTML=o?'&#9654; Watch 60s Demo (Sound)':'&#10005; Hide Video';
-  f.innerHTML=o?'':'<iframe src="https://instagram.com" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowtransparency="true" allowfullscreen></iframe>';
-};
 </body>
 </html>
