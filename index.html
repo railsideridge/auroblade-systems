@@ -1,3 +1,5 @@
+Auroblade Systems
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,8 +30,9 @@ h1 span{color:var(--gold2)}
 .vid-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
 .vid-btn{background:rgba(212,175,55,.14);border:1.5px solid var(--gold);color:var(--gold2);font-weight:700;font-size:.92rem;padding:12px 20px;border-radius:10px;cursor:pointer;touch-action:manipulation}
 .vid-stage{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:18px}
-.vid-card{display:none;width:100%;max-width:340px;border-radius:16px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 12px 35px rgba(0,0,0,.55);background:#04130e}
-.vid-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.vid-card{display:none;width:100%;max-width:340px;border-radius:16px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 12px 35px rgba(0,0,0,.55);background:#000}
+.vid-card.open{display:block}
+.vid-card video{display:block;width:100%;aspect-ratio:9/16;background:#000}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0 56px;padding:18px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;text-align:center}
 .strip strong{display:block;color:var(--gold2);font-size:1rem;margin-bottom:3px}
 .strip span{color:var(--mut);font-size:.85rem}
@@ -79,10 +82,10 @@ footer strong{color:var(--gold2)}
     </div>
     <div class="vid-stage">
       <div id="box1" class="vid-card">
-        <video id="v1" src="demo.mov" controls playsinline preload="metadata"></video>
+        <video id="v1" src="./demo.mov" controls playsinline preload="auto"></video>
       </div>
       <div id="box2" class="vid-card">
-        <video id="v2" src="demo2.mov" controls playsinline preload="metadata"></video>
+        <video id="v2" src="./demo2.mov" controls playsinline preload="auto"></video>
       </div>
     </div>
   </section>
