@@ -1,0 +1,100 @@
+Auroblade Systems 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auroblade Systems — Custom AI &amp; n8n Automation</title>
+<style>
+:root{--bg:#04130e;--c:#081f17;--c2:#0b291f;--b:#144535;--e:#10b981;--g:#d4af37;--g2:#f3d474;--t:#f3f7f5;--m:#9eb5ac}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#0b2b20,var(--bg) 65%);color:var(--t);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.w{max-width:1060px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--b);background:rgba(4,19,14,.95);position:sticky;top:0;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800}
+.mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--g),#8c6d1f);color:#04130e;display:grid;place-items:center;font-weight:900}
+.hero{text-align:center;padding:48px 0 36px}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.4);color:var(--g2);font-size:.75rem;font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;max-width:760px;margin:0 auto 14px}
+h1 span{color:var(--g2)}
+.sub{max-width:580px;margin:0 auto 24px;color:var(--m)}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.bg,.buyg{background:linear-gradient(135deg,var(--g2),var(--g));color:#04130e;font-weight:700;padding:13px 22px;border-radius:9px;display:inline-block}
+.bo,.buyo{border:1px solid var(--g);color:var(--g2);font-weight:600;padding:13px 20px;border-radius:9px;display:inline-block;background:rgba(212,175,55,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:32px 0 54px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.pop{background:linear-gradient(180deg,var(--c2),var(--c));border:1.5px solid var(--g)}
+.badge{position:absolute;top:-11px;right:16px;background:var(--g);color:#04130e;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:99px}
+.tier{color:var(--e);font-size:.78rem;font-weight:700;text-transform:uppercase}
+.amt{font-size:2rem;font-weight:800;color:var(--g2);margin:6px 0}
+.eta{display:inline-block;font-size:.78rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);padding:3px 9px;border-radius:6px;margin-bottom:12px}
+ul{list-style:none;margin:10px 0 20px;display:flex;flex-direction:column;gap:7px}
+li{font-size:.88rem;padding-left:16px;position:relative;color:#dce7e2}
+li::before{content:"✓";position:absolute;left:0;color:var(--g)}
+.buyg,.buyo{display:block;width:100%;text-align:center}
+footer{border-top:1px solid var(--b);padding:24px 0;text-align:center;color:var(--m);font-size:.82rem}
+</style>
+</head>
+<body>
+<header><div class="w nav"><div class="logo"><div class="mark">AS</div>AUROBLADE <span style="color:var(--g)">SYSTEMS</span></div><a href="#tiers" class="bo" style="padding:8px 14px;font-size:.85rem">Packages</a></div></header>
+<main class="w">
+<section class="hero">
+  <div class="tag">AUROBLADE STUDIO &bull; WEST LINCOLN, ON</div>
+  <h1>Replace Busywork With <span>Custom AI &amp; n8n Workflows</span></h1>
+  <p class="sub">Production-ready automations linking your inbox, CRM, quoting, and billing—built and tested in 48 hours to 5 days.</p>
+  <div class="btns"><a href="#tiers" class="bg">Select Build Tier</a><a href="#tiers" class="bo">View Pricing</a></div>
+  <div style="margin:22px auto 0;max-width:350px">
+    <button id="vb" type="button" style="background:#08281d;color:#f3d474;border:1px solid #d4af37;border-radius:99px;padding:10px 18px;font-weight:700;cursor:pointer">&#9654; Watch 60s Breakdown (Sound)</button>
+    <div id="vd" style="display:none;margin-top:14px;padding:8px;background:#061c14;border:1px solid #d4af37;border-radius:14px">
+      <div id="vf" style="position:relative;width:100%;aspect-ratio:9/16;border-radius:9px;overflow:hidden"></div>
+    </div>
+  </div>
+</section>
+<section id="tiers" class="grid">
+  <article class="card">
+    <div>
+      <div class="tier">Tier 01 &bull; Fast Launch</div>
+      <h3>Quick-Win Automation</h3>
+      <div class="amt">CA$497 <small style="font-size:.85rem;color:var(--m)">one-time</small></div>
+      <div class="eta">48-Hour Turnaround</div>
+      <ul><li>1 custom AI &amp; n8n workflow</li><li>Gmail, Sheets, CRM &amp; SMS sync</li><li>Testing, Loom guide &amp; 14d support</li></ul>
+    </div>
+    <a href="https://stripe.com" class="buyo">Book Quick-Win &mdash; CA$497</a>
+  </article>
+  <article class="card pop">
+    <div class="badge">MOST POPULAR</div>
+    <div>
+      <div class="tier">Tier 02 &bull; Full Operations</div>
+      <h3>Custom AI Operations Swarm</h3>
+      <div class="amt">CA$1,250 <small style="font-size:.85rem;color:var(--m)">one-time</small></div>
+      <div class="eta">5-Day Turnaround</div>
+      <ul><li>Up to 3 connected AI workflows</li><li>Custom routing, CRM &amp; invoicing</li><li>Team Loom docs &amp; 30d support</li></ul>
+    </div>
+    <a href="https://stripe.com" class="buyg">Deploy Custom Swarm &mdash; CA$1,250</a>
+  </article>
+  <article class="card">
+    <div>
+      <div class="tier">Tier 03 &bull; Ongoing Care</div>
+      <h3>Managed Studio Care</h3>
+      <div class="amt">CA$197 <small style="font-size:.85rem;color:var(--m)">/ mo</small></div>
+      <div class="eta">Cancel Anytime</div>
+      <ul><li>24/7 uptime &amp; error monitoring</li><li>Up to 2 workflow tweaks/month</li><li>Priority Auroblade Studio support</li></ul>
+    </div>
+    <a href="https://stripe.com" class="buyo">Start Studio Care &mdash; CA$197/mo</a>
+  </article>
+</section>
+</main>
+<footer><div class="w"><strong style="color:var(--g2)">Auroblade Systems</strong> &bull; Auroblade Studio &bull; West Lincoln, ON</div></footer>
+<script>
+document.getElementById('vb').onclick=function(){
+  var d=document.getElementById('vd'),f=document.getElementById('vf'),o=d.style.display==='block';
+  d.style.display=o?'none':'block';
+  this.innerHTML=o?'&#9654; Watch 60s Breakdown (Sound)':'&#10005; Hide Video';
+  f.innerHTML=o?'':'<iframe src="https://youtube.com" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+};
+</script>
+</body>
+</html>
