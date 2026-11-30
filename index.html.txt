@@ -1,0 +1,153 @@
+Auroblade - systems website
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auroblade Systems — Custom AI &amp; n8n Workflow Automation</title>
+<style>
+:root{--bg:#04130e;--card:#081f17;--card2:#0b291f;--bdr:#144535;--em:#10b981;--gold:#d4af37;--gold2:#f3d474;--txt:#f3f7f5;--mut:#9eb5ac}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#0b2b20 0%,var(--bg) 65%);color:var(--txt);line-height:1.55}
+a{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--bdr);background:rgba(4,19,14,.95);position:sticky;top:0;z-index:50}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1rem;letter-spacing:.04em}
+.badge{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#8c6d1f);color:#04130e;display:grid;place-items:center;font-weight:900}
+.brand span{color:var(--gold);font-weight:500;font-size:.85rem}
+.nav-btn{padding:9px 16px;border-radius:8px;border:1px solid var(--gold);color:var(--gold2);font-size:.88rem;font-weight:600}
+.hero{text-align:center;padding:56px 0 44px}
+.pill{display:inline-block;padding:5px 13px;border-radius:99px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.4);color:var(--gold2);font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;font-weight:800;max-width:800px;margin:0 auto 16px}
+h1 span{color:var(--gold2)}
+.hero p{max-width:620px;margin:0 auto 28px;color:var(--mut);font-size:1.05rem}
+.cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-g{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#04130e;font-weight:700;padding:14px 26px;border-radius:10px;font-size:1rem}
+.btn-o{display:inline-block;background:var(--card);border:1px solid var(--bdr);color:var(--txt);font-weight:600;padding:14px 24px;border-radius:10px;font-size:1rem}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0 56px;padding:18px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;text-align:center}
+.strip strong{display:block;color:var(--gold2);font-size:1rem;margin-bottom:3px}
+.strip span{color:var(--mut);font-size:.85rem}
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:8px}
+.sec-head p{color:var(--mut);max-width:560px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:22px;margin-bottom:64px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.card.pop{background:linear-gradient(180deg,var(--card2),var(--card));border:1.5px solid var(--gold)}
+.tag-pop{position:absolute;top:-12px;right:20px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#04130e;font-size:.72rem;font-weight:800;text-transform:uppercase;padding:4px 11px;border-radius:99px}
+.tier{color:var(--em);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.card h3{font-size:1.35rem;margin-bottom:8px}
+.price{font-size:2.2rem;font-weight:800;color:var(--gold2);margin:8px 0 4px}
+.price small{font-size:.9rem;font-weight:500;color:var(--mut)}
+.turn{display:inline-block;font-size:.82rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);padding:3px 10px;border-radius:6px;margin-bottom:14px}
+.desc{color:var(--mut);font-size:.92rem;margin-bottom:18px}
+ul{list-style:none;margin-bottom:24px;display:flex;flex-direction:column;gap:9px}
+li{font-size:.9rem;color:#dce7e2;padding-left:20px;position:relative}
+li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.buy{display:block;width:100%;text-align:center;padding:15px 18px;border-radius:10px;font-weight:700;font-size:1rem}
+.buy-g{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#04130e}
+.buy-o{background:rgba(212,175,55,.12);border:1.5px solid var(--gold);color:var(--gold2)}
+.note{text-align:center;font-size:.76rem;color:var(--mut);margin-top:9px}
+footer{border-top:1px solid var(--bdr);padding:28px 0;text-align:center;color:var(--mut);font-size:.85rem}
+footer strong{color:var(--gold2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><div class="badge">AS</div><div>AUROBLADE <span>SYSTEMS</span></div></div>
+    <a href="#pricing" class="nav-btn">View Packages</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="pill">Auroblade Studio &bull; West Lincoln, ON</div>
+    <h1>Replace Manual Busywork With <span>Custom AI &amp; n8n Workflows</span></h1>
+    <p>We build, test, and deploy production-ready automation systems that connect your inbox, CRM, quoting, and operations—delivered in 48 hours to 5 days.</p>
+    <div class="cta-row">
+      <a href="#pricing" class="btn-g">Choose Your Build Tier</a>
+      <a href="#how" class="btn-o">What We Automate</a>
+    </div>
+  </section>
+  <section class="strip" id="how">
+    <div><strong>Instant Intake at Checkout</strong><span>Tell us your top bottlenecks right inside Stripe checkout.</span></div>
+    <div><strong>48-Hour to 5-Day Delivery</strong><span>Rapid deployment with full testing &amp; Loom walkthroughs.</span></div>
+    <div><strong>You Own Your Workflows</strong><span>Built cleanly on n8n &amp; your existing business stack.</span></div>
+  </section>
+  <section id="pricing">
+    <div class="sec-head">
+      <h2>Transparent CAD Pricing</h2>
+      <p>Select your package to reserve your build slot immediately. Intake questions are included right at checkout.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="tier">Tier 01 &bull; Fast Launch</div>
+          <h3>Quick-Win Automation</h3>
+          <div class="price">CA$497 <small>one-time</small></div>
+          <div class="turn">48-Hour Turnaround</div>
+          <p class="desc">Eliminate your single biggest daily bottleneck fast with one high-impact, custom-built workflow.</p>
+          <ul>
+            <li>1 custom production-ready AI &amp; n8n workflow</li>
+            <li>Connects Gmail, Sheets, CRM, SMS &amp; existing tools</li>
+            <li>End-to-end testing &amp; error handling</li>
+            <li>Step-by-step Loom video walkthrough</li>
+            <li>14 days of post-launch support</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://stripe.com" class="buy buy-o">Book Quick-Win &mdash; CA$497</a>
+          <div class="note">Includes 2-minute intake form at Stripe checkout</div>
+        </div>
+      </article>
+      <article class="card pop">
+        <div class="tag-pop">Most Popular</div>
+        <div>
+          <div class="tier">Tier 02 &bull; Full Operations</div>
+          <h3>Custom AI Operations Swarm</h3>
+          <div class="price">CA$1,250 <small>one-time</small></div>
+          <div class="turn">5-Day Turnaround</div>
+          <p class="desc">Automate a complete multi-step business pipeline from incoming lead to quote, scheduling, and invoicing.</p>
+          <ul>
+            <li>Up to 3 connected AI &amp; n8n workflows</li>
+            <li>Custom AI prompt engineering &amp; routing logic</li>
+            <li>CRM, calendar, quoting &amp; accounting sync</li>
+            <li>Full team Loom documentation &amp; handoff</li>
+            <li>30 days of priority post-launch support</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://stripe.com" class="buy buy-g">Deploy Custom Swarm &mdash; CA$1,250</a>
+          <div class="note">Includes 2-minute intake form at Stripe checkout</div>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="tier">Tier 03 &bull; Ongoing Care</div>
+          <h3>Managed Studio Care</h3>
+          <div class="price">CA$197 <small>/ month</small></div>
+          <div class="turn">Cancel Anytime</div>
+          <p class="desc">Keep your workflows monitored, updated, and running at peak performance without lifting a finger.</p>
+          <ul>
+            <li>24/7 workflow uptime &amp; execution monitoring</li>
+            <li>API, webhook &amp; credential error resolution</li>
+            <li>Up to 2 minor workflow tweaks or prompt updates/mo</li>
+            <li>Priority email support from Auroblade Studio</li>
+            <li>Monthly system health check</li>
+          </ul>
+        </div>
+        <div>
+          <a href="https://stripe.com" class="buy buy-o">Start Studio Care &mdash; CA$197/mo</a>
+          <div class="note">Billed monthly in CAD via Stripe</div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><p><strong>Auroblade Systems</strong> &mdash; Custom B2B Automation Arm of <strong>Auroblade Studio</strong> &bull; West Lincoln, Ontario, Canada</p></div>
+</footer>
+</body>
+</html>
