@@ -43,9 +43,12 @@ footer{border-top:1px solid var(--b);padding:22px 0;text-align:center;color:var(
     <a href="#tiers" class="bg">Select Build Tier</a>
     <button id="vb" type="button" class="bo" style="cursor:pointer">&#9654; Watch 60s Demo (Sound)</button>
   </div>
-  <div id="vd" style="display:none;margin:18px auto 0;max-width:340px;padding:7px;background:#061c14;border:1px solid #d4af37;border-radius:12px">
-    <div id="vf" style="position:relative;width:100%;aspect-ratio:9/18;border-radius:8px;overflow:hidden"></div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+    <a href="#tiers" class="bg">Select Build Tier</a>
+    <a href="https://instagram.com" target="_blank" rel="noopener" class="bo">&#9654; Watch 60s Demo (Sound)</a>
   </div>
+</section>
+
 </section>
 <section id="tiers" class="grid">
   <article class="card"><div><div class="tier">Tier 01 &bull; 48-Hr Turnaround</div><h3>Quick-Win Automation</h3><div class="amt">CA$497 <small style="font-size:.8rem;color:var(--m)">one-time</small></div><ul><li>1 custom AI &amp; n8n workflow</li><li>Gmail, Sheets, CRM &amp; SMS sync</li><li>Testing, Loom guide &amp; 14d support</li></ul></div><a href="https://stripe.com" class="buyo">Book Quick-Win &mdash; CA$497</a></article>
@@ -68,8 +71,5 @@ document.getElementById('vb').onclick=function(){
   this.innerHTML=o?'&#9654; Watch 60s Demo (Sound)':'&#10005; Hide Video';
   f.innerHTML=o?'':'<iframe src="https://instagram.com" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowtransparency="true" allowfullscreen></iframe>';
 };
-</script>
-
-</script>
 </body>
 </html>
