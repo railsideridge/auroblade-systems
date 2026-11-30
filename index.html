@@ -55,13 +55,15 @@ footer{border-top:1px solid var(--b);padding:22px 0;text-align:center;color:var(
 </main>
 <footer><div class="w"><strong style="color:var(--g2)">Auroblade Systems</strong> &bull; Auroblade Studio &bull; West Lincoln, ON</div></footer>
 <script>
+<script>
 document.getElementById('vb').onclick=function(){
   var d=document.getElementById('vd'),f=document.getElementById('vf'),o=d.style.display==='block';
   d.style.display=o?'none':'block';
   this.innerHTML=o?'&#9654; Watch 60s Demo (Sound)':'&#10005; Hide Video';
-<script>
-document.getElementById('vb').onclick=function(){
-  var d=document.getElementById('vd'),f=document.getElementById('vf'),o=d.style.display==='block';
+  f.innerHTML=o?'':'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at top,#0d3d2c,#04130e)"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f3d474,#d4af37);color:#04130e;display:grid;place-items:center;font-size:1.6rem;font-weight:900;margin-bottom:16px">&#9654;</div><h3 style="color:#f3d474;margin-bottom:8px;font-size:1.15rem">60-Second Auroblade Systems Breakdown</h3><p style="color:#9eb5ac;font-size:.88rem;margin-bottom:20px">See how we connect your inbox, CRM, quoting &amp; billing in 48 hours to 5 days.</p><a href="https://instagram.com" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#f3d474,#d4af37);color:#04130e;font-weight:800;padding:13px 22px;border-radius:10px;display:inline-block">Play Video With Sound &rarr;</a></div>';
+};
+</script>
+
   d.style.display=o?'none':'block';
   this.innerHTML=o?'&#9654; Watch 60s Demo (Sound)':'&#10005; Hide Video';
   f.innerHTML=o?'':'<iframe src="https://instagram.com" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowtransparency="true" allowfullscreen></iframe>';
