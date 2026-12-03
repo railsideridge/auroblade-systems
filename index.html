@@ -1,169 +1,402 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auroblade Systems — AI &amp; n8n Automation</title>
-<style>
-:root{--bg:#04130e;--c1:#081f17;--c2:#0b291f;--bd:#144535;--em:#10b981;--gd:#d4af37;--gl:#f3d474;--tx:#f3f7f5;--mt:#9eb5ac}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{fsystem,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#0b2b20,var(--bg) 65%);color:var(--tx);line-height:1.55}
-a{color:inherit;text-decoration:none}
-.w{max-width:1060px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--bd);background:rgba(4,19,14,.95);position:sticky;top:0;z-index:50}
-.nav{display:flex;justify-content:space-between;align-items:center;height:66px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
-.mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gd),#8c6d1f);color:#04130e;display:grid;place-items:center;font-weight:900}
-.logo span{color:var(--gd);font-weight:500;font-size:.85rem}
-.nav-a{padding:9px 15px;border-radius:8px;border:1px solid var(--gd);color:var(--gl);font-size:.88rem;font-weight:600}
-.hero{text-align:center;padding:52px 0 40px}
-.tag{display:inline-block;padding:5px 13px;border-radius:99px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.4);color:var(--gl);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
-h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;font-weight:800;max-width:780px;margin:0 auto 14px}
-h1 span{color:var(--gl)}
-.hero p{max-width:600px;margin:0 auto 26px;color:var(--mt);font-size:1.03rem}
-.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.bg{display:inline-block;background:linear-gradient(135deg,var(--gl),var(--gd));color:#04130e;font-weight:700;padding:14px 24px;border-radius:10px}
-.bo{display:inline-block;background:var(--c1);border:1px solid var(--bd);color:var(--tx);font-weight:600;padding:14px 22px;border-radius:10px}
-.demos{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:22px}
-details{width:100%;max-width:330px;text-align:center}
-summary{list-style:none;background:rgba(212,175,55,.14);border:1.5px solid var(--gd);color:var(--gl);font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:10px;cursor:pointer;user-select:none}
-summary::-webkit-details-marker{display:none}
-details[open] summary{background:var(--gd);color:#04130e}
-.vbox{margin-top:12px;border-radius:16px;overflow:hidden;border:1.5px solid var(--gd);background:#000;box-shadow:0 12px 32px rgba(0,0,0,.55)}
-.vbox video{display:block;width:100%;aspect-ratio:9/16;background:#000}
-.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:12px 0 52px;padding:18px;background:var(--c1);border:1px solid var(--bd);border-radius:14px;text-align:center}
-.bar strong{display:block;color:var(--gl);margin-bottom:3px}
-.bar span{color:var(--mt);font-size:.85rem}
-.hd{text-align:center;margin-bottom:34px}
-.hd h2{font-size:clamp(1.7rem,3.5vw,2.2rem);margin-bottom:8px}
-.hd p{color:var(--mt);max-width:540px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:22px;margin-bottom:60px}
-.card{background:var(--c1);border:1px solid var(--bd);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.card.pop{background:linear-gradient(180deg,var(--c2),var(--c1));border:1.5px solid var(--gd)}
-.badge{position:absolute;top:-12px;right:18px;background:linear-gradient(135deg,var(--gl),var(--gd));color:#04130e;font-size:.72rem;font-weight:800;text-transform:uppercase;padding:4px 11px;border-radius:99px}
-.tier{color:var(--em);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
-.card h3{font-size:1.32rem;margin-bottom:6px}
-.pr{font-size:2.15rem;font-weight:800;color:var(--gl);margin:6px 0 4px}
-.pr small{font-size:.88rem;font-weight:500;color:var(--mt)}
-.tm{display:inline-block;font-size:.8rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);padding:3px 10px;border-radius:6px;margin-bottom:14px}
-.ds{color:var(--mt);font-size:.91rem;margin-bottom:16px}
-ul{list-style:none;margin-bottom:22px;display:flex;flex-direction:column;gap:8px}
-li{font-size:.89rem;color:#dce7e2;padding-left:18px;position:relative}
-li::before{content:"✓";position:absolute;left:0;color:var(--gd);font-weight:800}
-.cta{display:block;width:100%;text-align:center;padding:15px 16px;border-radius:10px;font-weight:700;font-size:.98rem}
-.cta-g{background:linear-gradient(135deg,var(--gl),var(--gd));color:#04130e}
-.cta-o{background:rgba(212,175,55,.12);border:1.5px solid var(--gd);color:var(--gl)}
-.nt{text-align:center;font-size:.75rem;color:var(--mt);margin-top:8px}
-footer{border-top:1px solid var(--bd);padding:26px 0;text-align:center;color:var(--mt);font-size:.84rem}
-footer strong{color:var(--gl)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auroblade Systems | Custom AI &amp; n8n Workflow Automation — West Lincoln, ON</title>
+  <meta name="description" content="Custom B2B n8n workflows and AI operations swarms built in West Lincoln, Ontario for Niagara, Hamilton, and Ontario businesses." />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #04130e;
+      --bg-card: #082018;
+      --bg-card-elevated: #0c2b21;
+      --emerald-accent: #10b981;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --text-main: #f3f6f4;
+      --text-muted: #9eb3aa;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #0a291f 0%, var(--bg-deep) 65%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 0;
+      background: rgba(4, 19, 14, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-primary);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .badge-local {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--emerald-accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4.8vw, 3.25rem);
+      line-height: 1.18;
+      color: var(--text-main);
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+
+    h1 .gold-text {
+      color: var(--gold-primary);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 660px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      border: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158 0%, var(--gold-primary) 100%);
+      color: #04130e;
+      box-shadow: 0 8px 24px var(--gold-glow);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card-elevated);
+    }
+
+    .demo-drawer {
+      max-width: 360px;
+      margin: 28px auto 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+
+    .demo-drawer.open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .short-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .short-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .demo-caption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .demo-close {
+      background: none;
+      border: none;
+      color: var(--gold-primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pricing-section {
+      padding: 36px 0 72px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.85rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-primary);
+    }
+
+    .card.featured {
+      background: linear-gradient(180deg, #0d3024 0%, var(--bg-card) 100%);
+      border: 2px solid var(--gold-primary);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 22px;
+      background: var(--gold-primary);
+      color: #04130e;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .tier-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--emerald-accent);
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 4px;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .turnaround {
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex-grow: 1;
+    }
+
+    .features li {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 11px;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--gold-primary);
+      font-size: 0.8rem;
+    }
+
+    .card .btn {
+      width: 100%;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="w nav">
-    <div class="logo"><div class="mark">AS</div><div>AUROBLADE <span>SYSTEMS</span></div></div>
-    <a href="#pricing" class="nav-a">View Packages</a>
-  </div>
-</header>
-<main class="w">
-  <section class="hero">
-    <div class="tag">Auroblade Studio &bull; West Lincoln, ON</div>
-    <h1>Replace Manual Busywork With <span>Custom AI &amp; n8n Workflows</span></h1>
-    <p>Custom automation systems connecting your inbox, CRM, quoting, and operations—built and deployed in 48 hours to 5 days.</p>
-    <div class="btns">
-      <a href="#pricing" class="bg">Choose Your Build Tier</a>
-      <a href="#how" class="bo">What We Automate</a>
-    </div>
-    <div class="demos">
-      <details>
-        <summary>&#9654; Watch Workflow Demo 1</summary>
-        <div class="vbox"><video src="./demo.mov" controls playsinline preload="metadata"></video></div>
-      </details>
-      <details>
-        <summary>&#9654; Watch Workflow Demo 2</summary>
-        <div class="vbox"><video src="./demo2.mov" controls playsinline preload="metadata"></video></div>
-      </details>
-    </div>
-  </section>
-  <section class="bar" id="how">
-    <div><strong>Instant Checkout Intake</strong><span>Share your top bottlenecks right inside Stripe checkout.</span></div>
-    <div><strong>48-Hr to 5-Day Delivery</strong><span>Fast deployment with testing &amp; Loom walkthroughs.</span></div>
-    <div><strong>You Own Your Stack</strong><span>Built cleanly on n8n &amp; your existing business tools.</span></div>
-  </section>
-  <section id="pricing">
-    <div class="hd">
-      <h2>Transparent CAD Pricing</h2>
-      <p>Select a tier to reserve your build slot immediately. Intake questions are built into Stripe checkout.</p>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div>
-          <div class="tier">Tier 01 &bull; Fast Launch</div>
-          <h3>Quick-Win Automation</h3>
-          <div class="pr">CA$497 <small>one-time</small></div>
-          <div class="tm">48-Hour Turnaround</div>
-          <p class="ds">Eliminate your single biggest daily bottleneck fast with one high-impact custom workflow.</p>
-          <ul>
-            <li>1 production-ready AI &amp; n8n workflow</li>
-            <li>Connects Gmail, Sheets, CRM, SMS &amp; existing tools</li>
-            <li>Full testing &amp; error handling</li>
-            <li>Step-by-step Loom video guide</li>
-            <li>14 days of post-launch support</li>
-          </ul>
-        </div>
-        <div>
-        <a href="https://buy.stripe.com/5kQdRacW45Af2tJ6Qi9ws06"target="_top" class="cta cta-o">Book Quick-Win &mdash; CA$497</a>  
 
-          <div class="nt"Includes 2-minute intake form at checkout</div>
-        </div>
-      </article>
-      <article class="card pop">
-        <div class="badge">Most Popular</div>
-        <div>
-          <div class="tier">Tier 02 &bull; Full Operations</div>
-          <h3>Custom AI Operations Swarm</h3>
-          <div class="pr">CA$1,250 <small>one-time</small></div>
-          <div class="tm">5-Day Turnaround</div>
-          <p class="ds">Automate a full multi-step pipeline from incoming lead to quote, scheduling, and invoicing.</p>
-          <ul>
-            <li>Up to 3 connected AI &amp; n8n workflows</li>
-            <li>Custom AI prompt engineering &amp; routing</li>
-            <li>CRM, calendar, quoting &amp; accounting sync</li>
-            <li>Full team Loom documentation &amp; handoff</li>
-            <li>30 days of priority support</li>
-          </ul>
-        </div>
-        <div>
-          <a href="https://buy.stripe.com/00w7sMf4c8Mr8S73E69ws09" target="_top" class="cta cta-g">Deploy Custom Swarm &mdash; CA$1,250</a>
-
-          <div class="nt"Includes 2-minute intake form at checkout</div>
-        </div>
-      </article>
-      <article class="card">
-        <div>
-          <div class="tier">Tier 03 &bull; Ongoing Care</div>
-          <h3>Managed Studio Care</h3>
-          <div class="pr">CA$197 <small>/ month</small></div>
-          <div class="tm">Cancel Anytime</div>
-          <p class="ds">Keep your automations monitored, updated, and running smoothly every month.</p>
-          <ul>
-            <li>24/7 workflow uptime &amp; execution monitoring</li>
-            <li>API, webhook &amp; credential error fixes</li>
-            <li>Up to 2 workflow tweaks or prompt updates/mo</li>
-            <li>Priority email support from Auroblade Studio</li>
-            <li>Monthly system health check</li>
-          </ul>
-        </div>
-        <div>
-          <a href="https://buy.stripe.com/28EdRa8FOfaP2tJcaC9ws08"target="_top" class="cta cta-o">Start Studio Care &mdash; CA$197/mo</a>
-
-          <div class="nt">Billed monthly in CAD via Stripe</div>
-        </div>
-      </article>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">AUROBLADE <span>SYSTEMS</span></a>
+      <span class="badge-local">West Lincoln, ON • B2B AI Automation</span>
     </div>
-  </section>
-</main>
-<footer>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Custom n8n Workflows &amp; AI Operations</span>
+        <h1>Automate Your Busywork with <span class="gold-text">Production-Grade AI Swarms</span></h1>
+        <p>
+          We build custom n8n automations, lead-capture pipelines, and AI daily briefings for Ontario businesses—delivered fast with zero bloated retainers.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-gold">View CAD Packages</a>
+          <button type="button" id="demoToggleBtn" class="btn btn-outline" aria-expanded="false" aria-controls="demoDrawer">
+            ▶ Watch 60s Live Demo
+          </button>
+        </div>
+
+        <div id="demoDrawer" class="demo-drawer" aria-hidden="true">
+          <div class="short-frame-wrap">
+            <iframe
+              id="shortIframe"
+              data-src="https://youtube-nocookie.com"
+              title="Auroblade Systems Live n8n Automation Demo"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="demo-caption">
+            <span>Auroblade Systems • Live Preview</span>
