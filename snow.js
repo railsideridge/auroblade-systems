@@ -1,6 +1,73 @@
 (function () {
+  var stripeUrl = "https://buy.stripe.com/5kQ7sMcW4d2H3xNgqS9ws0a";
+  var portalUrl = "https://instant-ai-agent.netlify.app";
+  var phoneHref = "tel:+19059643760";
+  var phoneText = "(905) 964-3760";
+
+  var fontLink = document.createElement("link");
+  fontLink.rel = "stylesheet";
+  fontLink.href = "https://googleapis.com";
+  document.head.appendChild(fontLink);
+
+  document.body.innerHTML = [
+    '<canvas id="gold-snow-canvas" aria-hidden="true"></canvas>',
+    '<div class="ambient-orb orb-1" aria-hidden="true"></div>',
+    '<div class="ambient-orb orb-2" aria-hidden="true"></div>',
+    '<div class="page-wrap">',
+      '<header>',
+        '<a href="#" class="brand">',
+          '<span class="logo-box" aria-hidden="true"></span>',
+          '<span>Agent in a Box <small>by Auroblade Systems</small></span>',
+        '</a>',
+        '<a href="' + portalUrl + '" class="btn btn-glass" style="padding: 9px 16px; font-size: 14px;">Client Sign in &rarr;</a>',
+      '</header>',
+      '<main class="hero-grid">',
+        '<section>',
+          '<div class="badge"><i aria-hidden="true"></i> 24/7 AI Receptionist &amp; Instant Quotes</div>',
+          '<h1>Your front desk,<br /><em>always picking up.</em></h1>',
+          '<p class="hero-sub">An AI receptionist answers your phone 24/7, reads your inbox, turns every enquiry into a priced quote, logs it in your live dashboard, and collects the Stripe deposit &mdash; before they\'ve hung up.</p>',
+          '<div class="cta-row">',
+            '<a href="' + stripeUrl + '" class="btn btn-gold">Get Started Now &rarr;</a>',
+            '<a href="' + phoneHref + '" class="btn btn-glass">Call ' + phoneText + '</a>',
+          '</div>',
+          '<ol class="steps">',
+            '<li><b>Call or email comes in</b><span>24/7 AI voice receptionist + instant inbox capture</span></li>',
+            '<li><b>Quote is drafted</b><span>Matched automatically to your custom price list</span></li>',
+            '<li><b>Logged &amp; sent</b><span>Saved to your live dashboard + emailed with spreadsheet</span></li>',
+            '<li><b>Deposit collected</b><span>Client accepts and pays by card via Stripe on the spot</span></li>',
+          '</ol>',
+          '<p class="industries">Built in Ontario for groomers, salons, spas, gyms, clinics, contractors, law &amp; accounting offices, realtors and shops.</p>',
+        '</section>',
+        '<aside class="glass-card portal-card float-slow" data-tilt>',
+          '<h2>Ready to go live?</h2>',
+          '<p class="sub">Activate your Auroblade Systems workspace or call directly with questions.</p>',
+          '<div class="feature-pills">',
+            '<div class="feature-pill"><strong>1. Upload Your Price List</strong>Your AI only quotes exact rates from your custom service menu.</div>',
+            '<div class="feature-pill"><strong>2. Connect Stripe &amp; Phone Line</strong>Collect deposits automatically before the caller even hangs up.</div>',
+            '<div class="feature-pill"><strong>3. Live Spreadsheet &amp; Alerts</strong>Every call, transcript, and paid quote logged in real time.</div>',
+          '</div>',
+          '<a href="' + stripeUrl + '" class="btn btn-gold">Activate Your AI Receptionist &rarr;</a>',
+          '<a href="' + phoneHref + '" class="btn btn-glass">Call ' + phoneText + '</a>',
+          '<div class="card-links">',
+            '<a href="' + portalUrl + '" class="text-link">Already a client? Sign in</a>',
+            '<a href="mailto:support@auroblade.ca?subject=Custom%20AI%20Receptionist%20Setup" class="text-link">Book custom setup</a>',
+          '</div>',
+        '</aside>',
+      '</main>',
+      '<footer>',
+        '<span>&copy; 2026 Auroblade Systems &middot; West Lincoln, Ontario</span>',
+        '<div class="foot-links">',
+          '<a href="mailto:support@auroblade.ca?subject=Privacy%20Policy%20Request" class="text-link">Privacy Policy</a>',
+          '<span>&middot;</span>',
+          '<a href="mailto:support@auroblade.ca?subject=Terms%20of%20Service%20Request" class="text-link">Terms of Service</a>',
+          '<span>&middot;</span>',
+          '<a href="mailto:support@auroblade.ca" class="text-link">Support</a>',
+        '</div>',
+      '</footer>',
+    '</div>'
+  ].join("");
+
   var canvas = document.getElementById("gold-snow-canvas");
-  if (!canvas) return;
   var ctx = canvas.getContext("2d");
   var w = (canvas.width = window.innerWidth);
   var h = (canvas.height = window.innerHeight);
