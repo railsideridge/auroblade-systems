@@ -1,1 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Agent in a Box — calls &amp; emails into quotes</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 32 32'><rect x='3' y='7' width='26' height='20' rx='4' fill='%234a042e' stroke='%23f5c85c' stroke-width='2'/><path d='M3 12h26' stroke='%23f5c85c' stroke-width='3'/></svg>" />
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <style>
+      /* Royal Deep Magenta to Black + Gold + 3D Candy-Apple Glass Overrides */
+      :root {
+        --paper: #16010e !important;
+        --paper-2: rgba(74, 4, 46, 0.55) !important;
+        --card: rgba(42, 3, 27, 0.72) !important;
+        --ink: #fff8f2 !important;
+        --ink-2: #e6cedb !important;
+        --dim: #b58fa3 !important;
+        --line: rgba(245, 200, 92, 0.36) !important;
+        --grid: rgba(245, 200, 92, 0.16) !important;
+        --green: #f5c85c !important;
+        --green-2: #ffe699 !important;
+        --green-soft: rgba(245, 200, 92, 0.16) !important;
+        --amber: #f5c85c !important;
+        --amber-soft: rgba(245, 200, 92, 0.18) !important;
+        --gold: #f5c85c !important;
+      }
 
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 15%, #750749 0%, #3d0326 38%, #16010e 74%, #050104 100%) !important;
+        background-attachment: fixed !important;
+        color: #fff8f2 !important;
+        overflow-x: hidden;
+      }
+
+      #gold-snow-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      #root {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* 3D Floating Candy-Apple Glass Cards */
+      .auth-card, .stats, .sheet-wrap, .drawer, .newq-card, fieldset, .pq-card {
+        background: linear-gradient(145deg, rgba(138, 10, 65, 0.36) 0%, rgba(22, 2, 14, 0.78) 100%) !important;
+        backdrop-filter: blur(20px) saturate(165%) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+        border: 1px solid rgba(245, 200, 92, 0.42) !important;
+        box-shadow:
+          0 24px 50px -15px rgba(0, 0, 0, 0.85),
+          inset 0 1.5px 1px rgba(255, 235, 175, 0.55),
+          inset 0 -10px 24px rgba(155, 8, 68, 0.32),
+          0 0 26px rgba(245, 200, 92, 0.14) !important;
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease !important;
+      }
+
+      .auth-card {
+        animation: cardFloat 6s ease-in-out infinite alternate !important;
+      }
+
+      .auth-card:hover, .pq-card:hover {
+        transform: perspective(900px) rotateY(-2.5deg) rotateX(2deg) translateY(-5px) !important;
+        box-shadow:
+          0 32px 60px -12px rgba(0, 0, 0, 0.9),
+          inset 0 1.5px 1px rgba(255, 240, 190, 0.7),
+          0 0 34px rgba(245, 200, 92, 0.28) !important;
+      }
+
+      @keyframes cardFloat {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-8px); }
+      }
+
+      /* Gold Typography & Accents */
+      .auth-pitch h1 em {
+        background: linear-gradient(95deg, #ffe699, #f5c85c, #d99b26);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .logo, .boot-box {
+        background: linear-gradient(145deg, #9c0c4b, #3d0326) !important;
+        border: 1.5px solid #f5c85c !important;
+        box-shadow: inset 0 5px 0 #f5c85c, 0 0 16px rgba(245, 200, 92, 0.45) !important;
+      }
+      .logo::after { border-color: #f5c85c !important; }
+
+      .btn.primary {
+        background: linear-gradient(135deg, #ffe699 0%, #f5c85c 52%, #b8831e 100%) !important;
+        border-color: #fff2c2 !important;
+        color: #1c0512 !important;
+        font-weight: 600 !important;
+        box-shadow: 0 8px 22px -6px rgba(245, 200, 92, 0.65), inset 0 1px 1px #fff !important;
+      }
+
+      input, textarea, select {
+        background: rgba(10, 2, 7, 0.7) !important;
+        border-color: rgba(245, 200, 92, 0.35) !important;
+        color: #fff8f2 !important;
+      }
+
+      .top {
+        background: rgba(24, 3, 16, 0.85) !important;
+        backdrop-filter: blur(16px) !important;
+      }
+
+      .sheet th {
+        background: rgba(68, 5, 42, 0.95) !important;
+        color: #ffe699 !important;
+      }
+      .sheet tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02) !important; }
+      .sheet tbody tr:hover { background: rgba(245, 200, 92, 0.12) !important; }
+
+      /* Mobile Bottom Bar Safe-Area Fix */
+      @media (max-width: 900px) {
+        .auth { padding: 32px 20px calc(110px + env(safe-area-inset-bottom)) !important; }
+        .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+        .pq { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+        .savebar { padding-bottom: calc(14px + env(safe-area-inset-bottom)) !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="gold-snow-canvas" aria-hidden="true"></canvas>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        const canvas = document.getElementById("gold-snow-canvas");
+        const ctx = canvas.getContext("2d");
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+        const palette = ["#ffe699", "#f5c85c", "#e6b03c", "#fff3cc", "#c99224"];
+        const flakes = [];
+        const bursts = [];
+
+        window.addEventListener("resize", () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        });
+
+        function createFlake(x, y, burst) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = burst ? Math.random() * 4.8 + 1.2 : Math.random() * 0.45 + 0.15;
+          return {
+            x: x !== undefined ? x : Math.random() * w,
+            y: y !== undefined ? y : Math.random() * h,
+            vx: burst ? Math.cos(angle) * speed : (Math.random() - 0.5) * 0.55,
+            vy: burst ? Math.sin(angle) * speed : speed,
+            size: burst ? Math.random() * 2.8 + 0.8 : Math.random() * 2.2 + 0.6,
+            alpha: burst ? 1 : Math.random() * 0.75 + 0.25,
+            decay: burst ? Math.random() * 0.016 + 0.011 : 0,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            spin: Math.random() * Math.PI * 2,
+            spinSpeed: (Math.random() - 0.5) * 0.12
+          };
+        }
+
+        const count = Math.min(115, Math.floor((w * h) / 11000));
+        for (let i = 0; i < count; i++) flakes.push(createFlake(undefined, undefined, false));
+
+        function explodeGold(x, y, amount) {
+          for (let i = 0; i < amount; i++) bursts.push(createFlake(x, y, true));
+        }
+
+        setTimeout(() => explodeGold(w * 0.35, h * 0.3, 48), 350);
+        setInterval(() => {
+          explodeGold(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.45), 28);
+        }, 4000);
+        window.addEventListener("pointerdown", (e) => explodeGold(e.clientX, e.clientY, 26));
+
+        function drawDiamond(f) {
+          if (f.alpha <= 0) return;
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.spin);
+          ctx.globalAlpha = Math.max(0, f.alpha);
+          ctx.fillStyle = f.color;
+          ctx.shadowBlur = 9;
+          ctx.shadowColor = "#f5c85c";
+          ctx.beginPath();
+          ctx.moveTo(0, -f.size * 1.4);
+          ctx.lineTo(f.size, 0);
+          ctx.lineTo(0, f.size * 1.4);
+          ctx.lineTo(-f.size, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.x += f.vx + Math.sin(f.spin * 0.5) * 0.25;
+            f.y += f.vy;
+            f.spin += f.spinSpeed;
+            if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+            if (f.x > w + 10) f.x = -10;
+            if (f.x < -10) f.x = w + 10;
+            drawDiamond(f);
+          }
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const b = bursts[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vx *= 0.96;
+            b.vy = b.vy * 0.96 + 0.04;
+            b.spin += b.spinSpeed;
+            b.alpha -= b.decay;
+            drawDiamond(b);
+            if (b.alpha <= 0) bursts.splice(i, 1);
+          }
+          requestAnimationFrame(animate);
+        }
+        animate();
+      })();
+    </script>
+  </body>
+</html>
