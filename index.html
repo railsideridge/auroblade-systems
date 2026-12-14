@@ -480,3 +480,18 @@ footer {
 
     function openModal(type) {
       if (type === "privacy") {
+        modalTitle.textContent = "Privacy Policy";
+        modalBody.innerHTML = "<p><strong>Data Collection &amp; Call Recording:</strong> Auroblade Systems processes inbound phone transcripts, caller contact details, and email enquiries solely to generate quotes and invoices on behalf of the subscribing business.</p><p><strong>Payment Security:</strong> All client deposits and card transactions are processed securely through Stripe. Full card details are never stored on our servers.</p><p><strong>Your Rights:</strong> Businesses and their clients may request export or deletion of quote records at any time by contacting support@auroblade.ca.</p>";
+      } else {
+        modalTitle.textContent = "Terms of Service";
+        modalBody.innerHTML = "<p><strong>Service Scope:</strong> Agent in a Box by Auroblade Systems provides automated call handling, email parsing, quote drafting, and Stripe payment links based on the price list configured by the account owner.</p><p><strong>Quote Accuracy:</strong> Account owners are responsible for maintaining accurate pricing rules and reviewing automated quotes where custom job scoping is required.</p><p><strong>Deposits &amp; Refunds:</strong> Client deposits settle directly to the subscribing business's connected Stripe account and are governed by that business's refund policy.</p>";
+      }
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+  </script>
+</body>
+</html>
