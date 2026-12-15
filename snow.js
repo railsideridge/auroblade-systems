@@ -1,6 +1,6 @@
 (function () {
-  var stripeUrl = "https://stripe.com";
-  var portalUrl = "https://netlify.app";
+  var stripeUrl = "https://buy.stripe.com/5kQ7sMcW4d2H3xNgqS9ws0a";
+  var portalUrl = "https://instant-ai-agent.netlify.app";
   var phoneHref = "tel:+19059643760";
   var phoneText = "(905) 964-3760";
 
