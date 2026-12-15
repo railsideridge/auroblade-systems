@@ -26,7 +26,7 @@
           '<div class="badge"><i aria-hidden="true"></i> 24/7 AI Receptionist &amp; Instant Quotes</div>',
           '<h1>Your front desk,<br /><em>always picking up.</em></h1>',
           '<p class="hero-sub">An AI receptionist answers your phone 24/7, reads your inbox, turns every inquiry into a priced quote, logs it in your live dashboard, and collects the Stripe deposit &mdash; before they\'ve hung up.</p>',
-          '<div class="cta-row">',
+         <div class="hero-video-wrap"><video class="hero-video" src="ScreenRecording_12-14-2026%2021-49-54_1.mov" controls playsinline preload="metadata" poster="IMG_5274.png"></video></div>', '<div class="cta-row">',
             '<a href="' + stripeUrl + '" class="btn btn-gold">Get Started Now &rarr;</a>',
             '<a href="' + phoneHref + '" class="btn btn-glass">Call ' + phoneText + '</a>',
           '</div>',
