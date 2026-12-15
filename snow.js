@@ -25,7 +25,7 @@
         '<section>',
           '<div class="badge"><i aria-hidden="true"></i> 24/7 AI Receptionist &amp; Instant Quotes</div>',
           '<h1>Your front desk,<br /><em>always picking up.</em></h1>',
-          '<p class="hero-sub">An AI receptionist answers your phone 24/7, reads your inbox, turns every enquiry into a priced quote, logs it in your live dashboard, and collects the Stripe deposit &mdash; before they\'ve hung up.</p>',
+          '<p class="hero-sub">An AI receptionist answers your phone 24/7, reads your inbox, turns every inquiry into a priced quote, logs it in your live dashboard, and collects the Stripe deposit &mdash; before they\'ve hung up.</p>',
           '<div class="cta-row">',
             '<a href="' + stripeUrl + '" class="btn btn-gold">Get Started Now &rarr;</a>',
             '<a href="' + phoneHref + '" class="btn btn-glass">Call ' + phoneText + '</a>',
