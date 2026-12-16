@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Agent in a Box by Auroblade Systems</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="compare.css" />
+</head>
+<body>
+  <canvas id="gold-snow-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <header>
+      <a href="#" class="brand">
+        <img src="IMG_5274.png" alt="Agent in a Box" class="brand-mascot" />
+        <span>Agent in a Box <small>by Auroblade Systems</small></span>
+      </a>
+      <a href="https://instant-ai-agent.netlify.app" class="btn btn-glass" style="padding: 9px 16px; font-size: 14px;">Client Sign in →</a>
+    </header>
+
+    <main class="hero-grid">
+      <section>
+        <div class="badge"><i aria-hidden="true"></i> 24/7 AI Receptionist &amp; Instant Quotes</div>
+        <h1>Your front desk,<br /><em>always picking up.</em></h1>
+        <p class="hero-sub">
+          An AI receptionist answers your phone 24/7, reads your inbox, turns every enquiry into a priced quote, logs it in your live dashboard, and collects the Stripe deposit — before they hang up.
+        </p>
+
+        <div class="hero-video-wrap">
+          <video class="hero-video" src="ScreenRecording_12-14-2026%2021-49-54_1.mov" controls playsinline preload="metadata" poster="IMG_5274.png" onended="this.load()"></video>
+        </div>
+
+        <div class="cta-row">
+          <a href="https://buy.stripe.com/5kQ7sMcW4d2H3xNgqS9ws0a" class="btn btn-gold">Get Started Now →</a>
+          <a href="tel:+19059643760" class="btn btn-glass">Call (905) 964-3760</a>
+        </div>
+
+        <ol class="steps">
+          <li><b>Call or email comes in</b><span>24/7 AI voice receptionist + instant inbox capture</span></li>
+          <li><b>Quote is drafted</b><span>Matched automatically to your custom price list</span></li>
+          <li><b>Logged &amp; sent</b><span>Saved to your live dashboard + emailed with spreadsheet</span></li>
+          <li><b>Deposit collected</b><span>Client accepts and pays by card via Stripe on the spot</span></li>
+        </ol>
+
+        <p class="industries">Built in Ontario for groomers, salons, spas, gyms, clinics, contractors, law &amp; accounting offices, realtors and shops.</p>
+      </section>
+
+      <aside class="glass-card portal-card float-slow" data-tilt>
+        <div class="card-mascot-wrap"><img src="IMG_5274.png" alt="Agent in a Box Mascot" class="card-mascot" /></div>
+
+        <a href="https://buy.stripe.com/5kQ7sMcW4d2H3xNgqS9ws0a" class="btn btn-gold">Activate Your AI Receptionist →</a>
+        <a href="tel:+19059643760" class="btn btn-glass">Call (905) 964-3760</a>
+
+        <div class="card-links">
+          <a href="https://instant-ai-agent.netlify.app" class="text-link">Already a client? Sign in</a>
+          <a href="mailto:support@auroblade.ca?subject=Custom%20AI%20Receptionist%20Setup" class="text-link">Book custom setup</a>
+        </div>
+      </aside>
+    </main>
+
+    <section class="compare-section" id="pricing">
+      <div class="gallery-head">
+        <h2>What a missed call really costs</h2>
+        <p>Agent in a Box vs. losing calls, hiring a call centre, or hiring staff. Enter your own numbers.</p>
+      </div>
+
+      <div class="glass-card compare-card">
+        <div class="calc-inputs">
+          <label>Missed calls per week
+            <span class="field"><input id="calls-week" type="number" min="0" step="1" value="3" inputmode="numeric" /></span>
+          </label>
+          <label>Average job value
+            <span class="field"><b>$</b><input id="job-value" type="number" min="0" step="10" value="150" inputmode="decimal" /></span>
+          </label>
+          <label>Missed calls that would have booked
+            <span class="field"><input id="book-rate" type="number" min="0" max="100" step="5" value="50" inputmode="numeric" /><b>%</b></span>
+          </label>
+        </div>
+
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th class="col-us">Agent in a Box</th>
+                <th>Losing <span id="calls-label">3</span> calls/week</th>
+                <th>Call centre</th>
+                <th>Full-time receptionist</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Per month</th>
+                <td class="col-us">$197</td>
+                <td class="loss"><span id="lost-month">—</span> lost</td>
+                <td>$215–$425</td>
+                <td>≈ $4,075</td>
+              </tr>
+              <tr>
+                <th scope="row">Per year</th>
+                <td class="col-us">$2,861 <small>incl. $497 setup</small></td>
+                <td class="loss"><span id="lost-year">—</span> lost</td>
+                <td>$2,580–$5,100</td>
+                <td>≈ $48,900</td>
+              </tr>
+              <tr>
+                <th scope="row">Coverage</th>
+                <td class="col-us">24/7, every call</td>
+                <td>Nobody answering</td>
+                <td>24/7, but takes messages</td>
+                <td>≈ 40 of 168 hrs/week</td>
+              </tr>
+              <tr>
+                <th scope="row">Quotes &amp; deposits</th>
+                <td class="col-us">Priced quote + Stripe deposit</td>
+                <td>None</td>
+                <td>Message only</td>
+                <td>Manual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="roi-row">
+          <div><span id="payback">—</span><small>Payback time</small></div>
+          <div><span id="net-year">—</span><small>Year-1 net gain</small></div>
+          <div><span id="roi-year">—</span><small>Year-1 ROI</small></div>
+        </div>
+
+        <p class="fine-print">
+          Estimates only. Missed-call figures are your missed calls per week × 52 weeks × your booking rate × your average job value (the default is 3 calls a week, about 13 a month and 156 a year). Payback is how long recovered jobs take to cover the $497 setup plus $197/month. Receptionist: Ontario median of $21.00/hr (Job Bank, Hamilton–Niagara) × 2,080 hrs, plus about 12% employer costs (estimate). Call centre: public Canadian pricing for roughly 100–300 minutes a month; extra minutes cost more. No lock-in: Agent in a Box is month-to-month.
+        </p>
+      </div>
+    </section>
+
+    <section class="agent-gallery-section">
+      <div class="gallery-head">
+        <h2>Meet Your 24/7 Front Desk Team</h2>
+        <p>Every call, inbox enquiry, spreadsheet entry, and card deposit handled automatically.</p>
+      </div>
+      <div class="agent-grid">
+        <div class="glass-card agent-tile" data-tilt>
+          <img src="IMG_5275.png" alt="24/7 Voice Receptionist" />
+          <strong>Always Answering</strong>
+          <span>Picks up every call day or night with natural voice</span>
+        </div>
+        <div class="glass-card agent-tile" data-tilt>
+          <img src="IMG_5277.webp" alt="Instant Quote Drafting" />
+          <strong>Precision Quoting</strong>
+          <span>Matches requests directly to your custom price list</span>
+        </div>
+        <div class="glass-card agent-tile" data-tilt>
+          <img src="IMG_5278.png" alt="Live Spreadsheet &amp; Alerts" />
+          <strong>Auto-Logged &amp; Sent</strong>
+          <span>Updates your live log and emails .xlsx summaries</span>
+        </div>
+        <div class="glass-card agent-tile" data-tilt>
+          <img src="IMG_5279.png" alt="Instant Stripe Deposits" />
+          <strong>Paid Before Hang-Up</strong>
+          <span>Collects card deposits directly to your Stripe account</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Auroblade Systems · West Lincoln, Ontario</span>
+      <div class="foot-links">
+        <a href="security.html" class="text-link">Security</a>
+        <span>·</span>
+        <a href="privacy.html" class="text-link">Privacy Policy</a>
+        <span>·</span>
+        <a href="terms.html" class="text-link">Terms of Service</a>
+        <span>·</span>
+        <a href="mailto:support@auroblade.ca" class="text-link">Support</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="snow.js"></script>
+  <script>
+    (function () {
+      var SETUP = 497, MONTHLY = 197, YEAR1 = SETUP + MONTHLY * 12;
+      var fmt = function (n) {
+        return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(n);
+      };
+      var set = function (id, v) { document.getElementById(id).textContent = v; };
+      var job = document.getElementById('job-value');
+      var rate = document.getElementById('book-rate');
+      var calls = document.getElementById('calls-week');
+
+      function calc() {
+        var j = Math.max(0, parseFloat(job.value) || 0);
+        var r = Math.min(100, Math.max(0, parseFloat(rate.value) || 0)) / 100;
+        var c = Math.max(0, parseFloat(calls.value) || 0);
+        set('calls-label', c);
+        var yearly = c * 52 * r * j;
+        var monthly = yearly / 12;
+        set('lost-month', fmt(monthly));
+        set('lost-year', fmt(yearly));
+        set('net-year', fmt(yearly - YEAR1));
+        set('roi-year', Math.round((yearly - YEAR1) / YEAR1 * 100) + '%');
+        var pay = 'Over 1 year';
+        if (monthly > MONTHLY) {
+          var months = SETUP / (monthly - MONTHLY);
+          if (months <= 12) {
+            var days = Math.max(1, Math.round(months * 30.4));
+            pay = days <= 60 ? days + ' days' : months.toFixed(1) + ' months';
+          }
+        }
+        set('payback', pay);
+      }
+      job.addEventListener('input', calc);
+      rate.addEventListener('input', calc);
+      calls.addEventListener('input', calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>
