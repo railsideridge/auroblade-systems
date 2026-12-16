@@ -340,6 +340,83 @@
       transition: all 0.2s ease;
       touch-action: manipulation;
     }
+<!-- Auroblade AI Field Guide CTA Button -->
+<style>
+  .auroblade-guide-cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0;
+  }
+
+  .auroblade-guide-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 26px;
+    min-height: 50px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(68, 20, 128, 0.85) 0%, rgba(16, 8, 30, 0.92) 50%, rgba(158, 16, 48, 0.88) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 217, 102, 0.65);
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.55),
+      0 0 18px rgba(212, 175, 55, 0.25),
+      inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    touch-action: manipulation;
+  }
+
+  .auroblade-guide-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: #fff3b0;
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.7),
+      0 0 26px rgba(255, 217, 102, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  }
+
+  .auroblade-guide-btn:active {
+    transform: scale(0.97);
+  }
+
+  .auroblade-guide-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #140724;
+    background: linear-gradient(135deg, #fff3b0 0%, #ffd966 55%, #d4af37 100%);
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+  }
+
+  .auroblade-guide-arrow {
+    color: #ffd966;
+    font-weight: 800;
+    transition: transform 0.2s ease;
+  }
+
+  .auroblade-guide-btn:hover .auroblade-guide-arrow {
+    transform: translateX(4px);
+  }
+</style>
+
+<div class="auroblade-guide-cta-wrap">
+  <a href="/ai-field-guide" class="auroblade-guide-btn">
+    <span class="auroblade-guide-badge">New</span>
+    <span>Read the Dec 2026 AI Model &amp; Security Field Guide</span>
+    <span class="auroblade-guide-arrow">→</span>
+  </a>
+</div>
 
     .tab-btn.active {
       background: linear-gradient(135deg, rgba(157, 78, 221, 0.55), rgba(201, 24, 74, 0.55));
