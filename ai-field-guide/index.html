@@ -6,9 +6,9 @@
 :root{--gold:#e8c35a;--gold2:#fff1b8;--candy:#ff1f3d;--candy2:#8a0017}
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#f6ecff;min-height:100vh;
-background:linear-gradient(135deg,#000 0%,#2a0030 30%,#7a0a6e 55%,#14001a 80%,#000 100%);background-size:300% 300%;animation:bg 24s ease infinite;overflow-x:hidden}
+background:linear-gradient(135deg,#000 0%,#0c0010 30%,#2b0628 55%,#07000a 80%,#000 100%);background-size:300% 300%;animation:bg 24s ease infinite;overflow-x:hidden}
 @keyframes bg{50%{background-position:100% 100%}}
-canvas#sp{position:fixed;inset:0;z-index:0;pointer-events:none}
+canvas#sp{position:fixed;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
 .wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:40px 18px 80px;perspective:1400px}
 h1{font-size:clamp(2.2rem,6vw,4rem);text-align:center;margin:30px 0 6px;background:linear-gradient(90deg,#b8860b,var(--gold2),#b8860b);-webkit-background-clip:text;color:transparent;background-size:200%;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:200% 0}}
@@ -28,9 +28,6 @@ td{padding:8px;border-bottom:1px solid rgba(232,195,90,.25);vertical-align:top}
 .tbl{overflow-x:auto}
 a{color:var(--gold2)}
 .tag{display:inline-block;padding:2px 12px;border-radius:99px;font-size:.75rem;color:#fff;background:radial-gradient(circle at 30% 25%,#ff9aa8,var(--candy) 45%,var(--candy2));box-shadow:0 3px 8px rgba(255,31,61,.5),inset 0 -3px 5px rgba(0,0,0,.35)}
-.apple{position:fixed;z-index:1;border-radius:50%;pointer-events:none;
-background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,#ff6b80 14%,var(--candy) 45%,var(--candy2) 85%);
-box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),0 10px 30px rgba(255,31,61,.45);opacity:.75;animation:drift 14s ease-in-out infinite}
 .glass{position:fixed;z-index:1;pointer-events:none;width:90px;height:90px;border-radius:18px;
 background:linear-gradient(135deg,rgba(255,60,90,.55),rgba(255,31,61,.12));border:1px solid rgba(255,220,150,.6);
 backdrop-filter:blur(6px);box-shadow:inset 0 0 20px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.5);animation:spin 18s linear infinite,drift 12s ease-in-out infinite}
@@ -44,9 +41,6 @@ box-shadow:0 0 40px rgba(232,195,90,.45),0 20px 50px rgba(0,0,0,.6),0 0 60px rgb
 footer img{width:60px;border-radius:12px;border:1px solid var(--gold);vertical-align:middle;margin-right:10px}
 </style></head><body>
 <canvas id="sp"></canvas>
-<div class="apple" style="width:120px;height:120px;left:4%;top:12%"></div>
-<div class="apple" style="width:70px;height:70px;right:6%;top:40%;animation-delay:-4s"></div>
-<div class="apple" style="width:150px;height:150px;left:78%;top:75%;animation-delay:-8s"></div>
 <div class="glass" style="left:88%;top:10%"></div>
 <div class="glass" style="left:2%;top:55%;width:70px;height:70px;animation-delay:-5s"></div>
 <div class="glass" style="left:45%;top:88%;width:110px;height:110px;animation-delay:-9s"></div>
@@ -115,11 +109,26 @@ footer img{width:60px;border-radius:12px;border:1px solid var(--gold);vertical-a
 <footer><img src="logo.jpg" alt="Auroblade logo">✦ Auroblade · Amy Martineau · The Age of AI ✦<br>Prices as published as of December 2026; confirm current pricing before buying.<br><span style="opacity:.8;font-size:.82rem">AI disclosure: This page was written with help from AI tools, then reviewed and edited by Amy Martineau.</span></footer>
 </div>
 <script>
-const c=document.getElementById('sp'),x=c.getContext('2d');let W,H;
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-const P=Array.from({length:140},()=>({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*1.6+.3,s:Math.random()*.4+.1,t:Math.random()*6}));
-(function d(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.s;p.t+=.04;if(p.y<0){p.y=H;p.x=Math.random()*W}
-const a=.4+.6*Math.abs(Math.sin(p.t));x.fillStyle=`rgba(255,215,100,${a})`;x.shadowColor='#ffd700';x.shadowBlur=8;x.beginPath();x.arc(p.x%W,p.y,p.r,0,Math.PI*2);x.fill()}requestAnimationFrame(d)})();
+const c=document.getElementById('sp'),x=c.getContext('2d');let W,H,D;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+const N=Math.min(520,Math.round(innerWidth*innerHeight/2600));
+const mk=()=>({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,r:Math.random()*.7+.2,s:Math.random()*.18+.04,t:Math.random()*6,f:Math.random()*.05+.02,g:0});
+const P=Array.from({length:N},mk),S=[];const M={x:-999,y:-999,on:false};
+function touch(px,py,burst){M.x=px;M.y=py;M.on=true;if(burst)for(let i=0;i<14;i++){const a=Math.random()*6.283,v=Math.random()*2.2+.6;S.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*.7+.25,l:1})}}
+addEventListener('pointermove',e=>{touch(e.clientX,e.clientY,false);if(Math.random()<.35)S.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,r:Math.random()*.6+.2,l:1})},{passive:true});
+addEventListener('pointerdown',e=>touch(e.clientX,e.clientY,true),{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];if(t)touch(t.clientX,t.clientY,false)},{passive:true});
+['pointerup','pointercancel','pointerleave','touchend','blur'].forEach(ev=>addEventListener(ev,()=>{M.on=false}));
+function dot(px,py,r,a){x.globalAlpha=a;x.fillStyle=a>.85?'#ffe9a8':'#e8bf4f';x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fill();if(a>.9&&r>.6){x.globalAlpha=a*.25;x.beginPath();x.arc(px,py,r*3,0,Math.PI*2);x.fill()}}
+(function d(){x.clearRect(0,0,W,H);
+for(const p of P){if(!RM){p.y-=p.s;p.t+=p.f}
+ if(M.on){const dx=p.x-M.x,dy=p.y-M.y,q=dx*dx+dy*dy;if(q<16900&&q>1){const k=(1-Math.sqrt(q)/130)*1.4/Math.sqrt(q);p.vx+=dx*k;p.vy+=dy*k;p.g=1}}
+ p.x+=p.vx;p.y+=p.vy;p.vx*=.92;p.vy*=.92;p.g*=.96;
+ if(p.y<-4){p.y=H+4;p.x=Math.random()*W}if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;if(p.y>H+8)p.y=-4;
+ const tw=Math.pow(Math.abs(Math.sin(p.t)),3);dot(p.x,p.y,p.r*(1+p.g*.6),Math.min(1,.15+.75*tw+p.g))}
+for(let i=S.length-1;i>=0;i--){const q=S[i];q.x+=q.vx;q.y+=q.vy;q.vx*=.95;q.vy=q.vy*.95+.02;q.l-=.018;if(q.l<=0){S.splice(i,1);continue}dot(q.x,q.y,q.r,q.l)}
+x.globalAlpha=1;requestAnimationFrame(d)})();
 document.querySelectorAll('.card').forEach(k=>{k.addEventListener('mousemove',e=>{const r=k.getBoundingClientRect();const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;k.style.animation='none';k.style.transform=`rotateY(${dx*8}deg) rotateX(${-dy*8}deg) translateZ(10px)`});
 k.addEventListener('mouseleave',()=>{k.style.transform='';k.style.animation=''})});
 </script></body></html>
