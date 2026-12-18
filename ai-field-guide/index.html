@@ -18,7 +18,7 @@ h1{font-size:clamp(2.2rem,6vw,4rem);text-align:center;margin:30px 0 6px;backgrou
 border:1px solid rgba(232,195,90,.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
 box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -12px 30px rgba(255,31,61,.12);
 transform-style:preserve-3d;animation:float 7s ease-in-out infinite;transition:transform .2s}
-.card:nth-of-type(even){animation-delay:-3s;animation-duration:9s}
+.card:nth-child(even){animation-delay:-3s;animation-duration:9s}
 @keyframes float{0%,100%{transform:translateY(0) rotateX(1.5deg) rotateY(-1.5deg)}50%{transform:translateY(-12px) rotateX(-1.5deg) rotateY(1.5deg)}}
 .card h2{margin-top:0;color:var(--gold);border-bottom:1px solid rgba(232,195,90,.35);padding-bottom:8px}
 .card h3{color:var(--gold2)}
@@ -57,13 +57,13 @@ footer img{width:60px;border-radius:12px;border:1px solid var(--gold);vertical-a
 <div class="meta">r/AuroBlade · Posted by u/AuroBlade · December 16, 2026 · Vineland, Ontario</div>
 
 <div class="card"><h2>TL;DR</h2>
-<p>AI agents have gone from "chatbot that answers" to "software that acts": reads your email, runs code, books, buys. The tools now span a $9/month no-code builder to free open-source developer frameworks. The frameworks are mostly free; you pay for model usage and hosting. The biggest risk is security, and the biggest opportunity is staying <em>human</em> while you use them.</p></div>
+<p>AI agents have gone from "chatbot that answers" to "software that acts": reads your email, runs code, books, buys. The tools now range from no-code builders starting around $9/month to free, open-source developer frameworks. The frameworks themselves are mostly free; you pay for model usage and hosting. The biggest risk is security, and the biggest opportunity is staying <em>human</em> while you use them.</p></div>
 
 <div class="card"><h2>1. Beginner-friendly agents</h2>
-<p>No-code builders let non-technical people build working agents in roughly 15–60 minutes. Entry plans start around $20–30/month, mid-tier $100–500/month, enterprise can exceed $5,000/month, and many bill by usage.</p>
+<p>No-code builders let non-technical people build working agents in roughly 15–60 minutes. Most entry plans run about $9–30/month, mid-tier plans $100–500/month, and enterprise plans can exceed $5,000/month. Many also bill by usage.</p>
 <div class="tbl"><table><tr><th>Tool</th><th>Cost (published)</th><th>Good for</th></tr>
-<tr><td>MindStudio</td><td>From $20/mo, model rates at no markup</td><td>Describe a workflow in text; it scaffolds it</td></tr>
-<tr><td>Zapier agents</td><td>Zapier Teams from $69/user/mo</td><td>Connecting thousands of existing apps</td></tr>
+<tr><td>MindStudio</td><td>From $20/mo; model usage billed at cost</td><td>Describe a workflow in text; it scaffolds it</td></tr>
+<tr><td>Zapier agents</td><td>Zapier Team plan from $69/mo</td><td>Connecting thousands of existing apps</td></tr>
 <tr><td>n8n (self-host)</td><td>Free self-hosted; cloud from $20/mo</td><td>Tinkerers who want control</td></tr>
 <tr><td>Entry-level builders</td><td>Free tiers; paid from $9/mo</td><td>Testing an idea cheaply</td></tr></table></div>
 <span class="tag">Best for</span> small business admin, support replies, content drafts, lead sorting.</div>
@@ -72,10 +72,10 @@ footer img{width:60px;border-radius:12px;border:1px solid var(--gold);vertical-a
 <div class="tbl"><table><tr><th>Framework</th><th>Cost</th><th>Best for</th></tr>
 <tr><td>LangGraph</td><td>Free (MIT); LangSmith Plus $39/seat/mo</td><td>Long-running, stateful agents with human review pauses</td></tr>
 <tr><td>CrewAI</td><td>Free (MIT); platform free tier of 50 executions/mo</td><td>Fast role-based multi-agent crews</td></tr>
-<tr><td>OpenAI Agents SDK</td><td>Free (MIT); API usage only</td><td>Smallest set of concepts; handoffs, guardrails</td></tr>
+<tr><td>OpenAI Agents SDK</td><td>Free (MIT); API usage only</td><td>Minimal concepts: handoffs and guardrails</td></tr>
 <tr><td>Claude Agent SDK</td><td>Free SDK; Claude API usage</td><td>Coding, file and operations agents</td></tr>
-<tr><td>Mastra</td><td>Free, TypeScript-first</td><td>JS/TS teams</td></tr></table></div>
-<p>Heavy use of coding agents can get expensive: Claude's top plan is $200/month, and the newest flagship model is priced at $10/$50 per million input/output tokens. Custom enterprise agents are often quoted at $75,000–$500,000.</p></div>
+<tr><td>Mastra</td><td>Free (open source); TypeScript-first</td><td>JS/TS teams</td></tr></table></div>
+<p>Heavy use of coding agents can get expensive: Claude's top consumer plan is $200/month, and flagship models can cost tens of dollars per million output tokens. Custom enterprise agents are often quoted at $75,000–$500,000.</p></div>
 
 <div class="card"><h2>3. Suitability by domain</h2>
 <div class="tbl"><table><tr><th>Domain</th><th>Fit</th><th>Viability</th></tr>
@@ -88,38 +88,38 @@ footer img{width:60px;border-radius:12px;border:1px solid var(--gold);vertical-a
 <div class="card"><h2>4. Security: the part nobody wants to read</h2>
 <ul>
 <li>Indirect prompt injection is live: attackers hide instructions in web pages, emails and headers that agents read.</li>
-<li>CrowdStrike showed a crafted email could make an open-source agent run code on its host machine, and that asking an LLM to police itself is not enough.</li>
-<li>A Kong MCP server flaw (CVE-2026-13341) let attackers pull credentials through coding assistants.</li>
+<li>CrowdStrike showed a crafted email could make an open-source agent run code on its host machine, and warned that asking an LLM to police itself is not enough.</li>
+<li>Vulnerable MCP servers have let attackers pull credentials through coding assistants.</li>
 <li>In CrowdStrike's challenge, injections relayed between agents succeeded over twice as often as direct attacks.</li>
-<li>Gartner: through 2029, over 50% of successful attacks on AI agents will exploit access-control issues.</li>
-<li>24% of UK IT leaders expect a significant agent incident within 12–24 months.</li></ul>
+<li>Gartner predicts that through 2029, over 50% of successful attacks on AI agents will exploit access-control issues.</li>
+<li>In one survey, 24% of UK IT leaders expected a significant agent incident within 12–24 months.</li></ul>
 <h3>Your defense kit</h3>
-<ul><li>Least privilege: give agents the narrowest access.</li><li>Enforce rules in code, outside the model.</li><li>Human approval for payments, sends and deletions.</li><li>Vet plugins and MCP servers; log everything; keep secrets out of prompts.</li></ul></div>
+<ul><li>Least privilege: give agents the narrowest access possible.</li><li>Enforce rules in code, outside the model.</li><li>Require human approval for payments, sends and deletions.</li><li>Vet plugins and MCP servers; log everything; keep secrets out of prompts.</li></ul></div>
 
 <div class="card"><h2>5. The future</h2>
-<p>Expect agents with email, terminal and payment access to become the default, multi-agent teams to be common, and security to move to execution boundaries and tool dispatch rather than prompt filters. Prices for basic agents will keep falling, while governance and trust will become the premium.</p></div>
+<p>Expect agents with email, terminal and payment access to become the norm, multi-agent teams to become common, and security to shift toward execution boundaries and tool-dispatch controls rather than prompt filters. Prices for basic agents will keep falling, while governance and trust become the premium.</p></div>
 
 <div class="card"><h2>6. The Auroblade human side</h2>
 <p class="quote">AI should extend your life, not replace the living of it.</p>
-<p>At Auroblade, we build with AI, and we choose to stay present while we do. Our principles:</p>
+<p>At Auroblade, we build with AI, and we choose to stay present while we do it. Our principles:</p>
 <ul>
 <li><b>You are the author.</b> AI drafts; you decide and sign.</li>
 <li><b>Automate chores, not relationships.</b> Never outsource a heartfelt message, a hard conversation or a goodbye.</li>
 <li><b>Set offline hours.</b> Walks, meals and family happen without a screen or an assistant.</li>
 <li><b>Be transparent.</b> Tell people when AI helped you.</li>
 <li><b>Keep skills alive.</b> Write, calculate and think without help regularly.</li>
-<li><b>Protect privacy.</b> Others' data is not ours to feed a model carelessly.</li>
+<li><b>Protect privacy.</b> Other people's data is not ours to feed to a model carelessly.</li>
 <li><b>Keep a human in the loop</b> wherever a decision affects a person.</li></ul>
-<p>Live <em>with</em> your AI like a good tool or a sharp blade: respected, controlled, and put down at the end of the day.</p></div>
+<p>Live <em>with</em> your AI as you would with a good tool or a sharp blade: respected, controlled, and put down at the end of the day.</p></div>
 
-<footer><img src="logo.jpg" alt="Auroblade logo">✦ Auroblade · Amy Martineau · The Age of AI ✦<br>Prices as published in December 2026 or earlier; confirm before buying.</footer>
+<footer><img src="logo.jpg" alt="Auroblade logo">✦ Auroblade · Amy Martineau · The Age of AI ✦<br>Prices as published as of December 2026; confirm current pricing before buying.</footer>
 </div>
 <script>
 const c=document.getElementById('sp'),x=c.getContext('2d');let W,H;
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
 const P=Array.from({length:140},()=>({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*1.6+.3,s:Math.random()*.4+.1,t:Math.random()*6}));
 (function d(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.s;p.t+=.04;if(p.y<0){p.y=H;p.x=Math.random()*W}
-const a=.4+.6*Math.abs(Math.sin(p.t));x.fillStyle=`rgba(255,215,100,${a})`;x.shadowColor='#ffd700';x.shadowBlur=8;x.beginPath();x.arc(p.x%W,p.y,p.r,0,7);x.fill()}requestAnimationFrame(d)})();
+const a=.4+.6*Math.abs(Math.sin(p.t));x.fillStyle=`rgba(255,215,100,${a})`;x.shadowColor='#ffd700';x.shadowBlur=8;x.beginPath();x.arc(p.x%W,p.y,p.r,0,Math.PI*2);x.fill()}requestAnimationFrame(d)})();
 document.querySelectorAll('.card').forEach(k=>{k.addEventListener('mousemove',e=>{const r=k.getBoundingClientRect();const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;k.style.animation='none';k.style.transform=`rotateY(${dx*8}deg) rotateX(${-dy*8}deg) translateZ(10px)`});
 k.addEventListener('mouseleave',()=>{k.style.transform='';k.style.animation=''})});
 </script></body></html>
